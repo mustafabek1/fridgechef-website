@@ -272,7 +272,7 @@ export const tr = {
       { q: 'Kalori değerleri ne kadar doğru?', a: 'Tahminidir. Fotoğrafta yapay zekâ yemeği ve gramajı tahmin eder, değerler katalogdan gelir. Bu yüzden kaydetmeden önce gramajları kontrol etmeni isteriz. Tıbbi bir ihtiyaç için tek başına kullanma.' },
       { q: 'Diyet planı kimler için uygun değil?', a: '18 yaş altı, hamile veya emziren kişiler, yeme bozukluğu öyküsü olanlar ve vücut kitle indeksi düşük olanlar için kişisel kalori planı sunulmaz. Kronik bir hastalığın varsa ya da düzenli ilaç kullanıyorsan önce doktoruna veya diyetisyenine danış.' },
       { q: 'Aboneliği nasıl iptal ederim?', a: 'iPhone’unda Ayarlar’dan Apple hesabına, oradan Abonelikler’e gir. Uygulamadaki Planlar ekranında “Aboneliği yönet” de aynı yere götürür. Telefon değiştirdiysen “Satın alımları geri yükle”yi kullan.' },
-      { q: 'Android sürümü var mı?', a: 'Şu an FridgeChef yalnızca iPhone ve iPad’de, iOS 15.1 ve üzerinde çalışıyor.' },
+      { q: 'Android sürümü var mı?', a: 'Çok yakında. Şu an FridgeChef iPhone ve iPad’de, iOS 15.1 ve üzerinde çalışıyor; Android sürümü kısa süre içinde Google Play’de olacak.' },
       { q: 'Hesabımı nasıl silerim?', a: `Silme talebini kayıtlı e-posta adresinden ${SUPPORT_EMAIL} adresine gönder; hesabını ve ona bağlı verileri sileriz.` },
     ],
   },
@@ -287,7 +287,9 @@ export const tr = {
     points: ['Fotoğraf, sesli ya da yazılı giriş', 'Kalori ve makro takibi', 'Hedefine göre diyet planı'],
     note: 'İndirmesi ücretsiz, günde 3 yapay zekâ hakkı içerir.',
     phoneHint: 'iPhone’dan açtıysan butona dokun; App Store açılır.',
-    androidHint: 'FridgeChef şu an yalnızca iPhone ve iPad’de var.',
+    androidTitle: 'Android sürümü çok yakında',
+    androidBody: 'FridgeChef şu an iPhone ve iPad’de. Android sürümü birkaç gün içinde Google Play’de olacak; çıktığında Instagram’dan duyuracağız.',
+    androidCta: 'Instagram’da takip et',
     more: 'Siteyi gez',
   },
   support: {
@@ -309,7 +311,7 @@ export const tr = {
       { q: 'Verilerim hakkında kime sorabilirim?', a: `${PRIVACY_EMAIL} adresine yazabilirsin. Ayrıntılar gizlilik politikasında.` },
     ],
     platformTitle: 'Desteklenen cihazlar',
-    platform: 'iPhone ve iPad, iOS 15.1 veya üzeri. Android sürümü şu an yok.',
+    platform: 'iPhone ve iPad, iOS 15.1 veya üzeri. Android sürümü çok yakında.',
   },
 };
 

@@ -269,7 +269,7 @@ export const en: Dict = {
       { q: 'How accurate are the calories?', a: 'They are estimates. With a photo, AI estimates the food and the amount, and values come from the catalog, which is why we ask you to check amounts before saving. Don’t rely on them alone for a medical need.' },
       { q: 'Who is the diet plan not for?', a: 'A personal calorie plan isn’t offered to anyone under 18, pregnant or breastfeeding, with a history of eating disorders, or with a low BMI. If you have a chronic condition or take regular medication, talk to your doctor or dietitian first.' },
       { q: 'How do I cancel a subscription?', a: 'On your iPhone, go to Settings, your Apple Account, then Subscriptions. “Manage subscription” on the Plans screen in the app goes to the same place. On a new phone, use “Restore purchases”.' },
-      { q: 'Is there an Android version?', a: 'Not at the moment. FridgeChef runs on iPhone and iPad, on iOS 15.1 and later.' },
+      { q: 'Is there an Android version?', a: 'Coming soon. FridgeChef runs on iPhone and iPad today, on iOS 15.1 and later; the Android version will be on Google Play shortly.' },
       { q: 'How do I delete my account?', a: `Send a deletion request to ${SUPPORT_EMAIL} from your registered email address, and we’ll delete your account and the data linked to it.` },
     ],
   },
@@ -284,7 +284,9 @@ export const en: Dict = {
     points: ['Photo, voice or typed input', 'Calorie and macro tracking', 'Diet plans for your goal'],
     note: 'Free to download, with 3 AI credits a day.',
     phoneHint: 'On an iPhone? Tap the button to open the App Store.',
-    androidHint: 'FridgeChef is currently available on iPhone and iPad only.',
+    androidTitle: 'Android is coming soon',
+    androidBody: 'FridgeChef is on iPhone and iPad today. The Android version lands on Google Play in the next few days, and we’ll announce it on Instagram.',
+    androidCta: 'Follow on Instagram',
     more: 'Explore the site',
   },
   support: {
@@ -306,6 +308,6 @@ export const en: Dict = {
       { q: 'Who can I ask about my data?', a: `Write to ${PRIVACY_EMAIL}. The details are in the privacy policy.` },
     ],
     platformTitle: 'Supported devices',
-    platform: 'iPhone and iPad on iOS 15.1 or later. There is no Android version at the moment.',
+    platform: 'iPhone and iPad on iOS 15.1 or later. The Android version is coming soon.',
   },
 };

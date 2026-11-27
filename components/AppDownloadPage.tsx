@@ -2,19 +2,66 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { Dict } from '@/content/tr';
-import { APP_STORE_URL, PLAY_STORE_URL, prefix, type Locale } from '@/lib/site';
+import { INSTAGRAM_URL, PLAY_STORE_URL, appStoreCampaignUrl, prefix, type Locale } from '@/lib/site';
 import { LogoMark } from './Logo';
 
-/**
- * Short link for the Instagram bio. iPhone and iPad go straight to the App Store,
- * Android to Google Play once PLAY_STORE_URL is set. Everyone else sees this page.
- */
-export default async function AppDownloadPage({ locale, t }: { locale: Locale; t: Dict }) {
-  const userAgent = (await headers()).get('user-agent') ?? '';
-  if (/iPhone|iPad|iPod/.test(userAgent)) redirect(APP_STORE_URL[locale]);
-  if (PLAY_STORE_URL && /Android/i.test(userAgent)) redirect(PLAY_STORE_URL);
-  const android = /Android/i.test(userAgent);
+export type DownloadSearchParams = Record<string, string | string[] | undefined>;
 
+const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+/**
+ * Campaign name for App Store Connect: `?ct=` wins, then `utm_campaign`, else the page's own default.
+ * Apple allows up to 40 characters; anything outside letters, digits, `-` and `_` is dropped.
+ */
+function campaignName(params: DownloadSearchParams, locale: Locale): string {
+  const raw = first(params.ct) ?? first(params.utm_campaign) ?? '';
+  const clean = raw.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  return clean || `app-download-${locale}`;
+}
+
+/** The query string to carry over when this page sends the visitor to the other language. */
+function queryString(params: DownloadSearchParams): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) search.append(key, item);
+  }
+  const text = search.toString();
+  return text ? `?${text}` : '';
+}
+
+/** True when the browser's first language is Turkish (or it sends none, as some crawlers do). */
+function prefersTurkish(acceptLanguage: string): boolean {
+  const primary = acceptLanguage.split(',')[0]?.trim().toLowerCase() ?? '';
+  return primary === '' || primary.startsWith('tr');
+}
+
+/**
+ * Short link for Instagram ads and the bio. iPhone and iPad go straight to the App Store with a
+ * campaign tag, Android to Google Play once PLAY_STORE_URL is set. Everyone else sees this page:
+ * the Turkish page sends non-Turkish browsers to the English one, and Android visitors are told
+ * the Android version is on its way instead of being shown an App Store button they can't use.
+ */
+export default async function AppDownloadPage({
+  locale,
+  t,
+  searchParams,
+}: {
+  locale: Locale;
+  t: Dict;
+  searchParams: DownloadSearchParams;
+}) {
+  const requestHeaders = await headers();
+  const userAgent = requestHeaders.get('user-agent') ?? '';
+  const appStoreUrl = appStoreCampaignUrl(campaignName(searchParams, locale));
+
+  if (/iPhone|iPad|iPod/.test(userAgent)) redirect(appStoreUrl);
+  if (PLAY_STORE_URL && /Android/i.test(userAgent)) redirect(PLAY_STORE_URL);
+  // `?lang=tr` keeps someone on the Turkish page even if their browser is set to another language.
+  if (locale === 'tr' && first(searchParams.lang) !== 'tr' && !prefersTurkish(requestHeaders.get('accept-language') ?? '')) {
+    redirect(`/en/app-download${queryString(searchParams)}`);
+  }
+
+  const android = /Android/i.test(userAgent);
   const g = t.get;
   const width = locale === 'tr' ? 182 : 144;
 
@@ -38,16 +85,31 @@ export default async function AppDownloadPage({ locale, t }: { locale: Locale; t
           ))}
         </ul>
 
-        <a href={APP_STORE_URL[locale]} className="mt-9 inline-block p-1">
-          <img src={`/badges/app-store-${locale}.svg`} alt={t.chrome.badgeAlt} width={width} height={48} className="h-14 w-auto" />
-        </a>
-        <p className="mt-3 text-sm text-fg-3">{g.note}</p>
+        {android ? (
+          <div className="mt-9 w-full max-w-sm rounded-3xl border border-brand/40 bg-brand/10 p-6">
+            <p className="font-display text-xl">{g.androidTitle}</p>
+            <p className="mt-2 text-pretty text-fg-2">{g.androidBody}</p>
+            <a
+              href={INSTAGRAM_URL}
+              className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-ink"
+            >
+              {g.androidCta}
+            </a>
+          </div>
+        ) : (
+          <>
+            <a href={appStoreUrl} className="mt-9 inline-block p-1">
+              <img src={`/badges/app-store-${locale}.svg`} alt={t.chrome.badgeAlt} width={width} height={48} className="h-14 w-auto" />
+            </a>
+            <p className="mt-3 text-sm text-fg-3">{g.note}</p>
 
-        <div className="mt-10 hidden flex-col items-center gap-3 rounded-3xl border border-line p-5 md:flex">
-          <img src={`/qr/app-store-${locale}.svg`} alt={t.chrome.qrAlt} width={136} height={136} className="size-[136px] rounded-xl" />
-          <p className="text-sm text-fg-2">{t.chrome.qrLabel}</p>
-        </div>
-        <p className="mt-8 text-sm text-fg-3 md:hidden">{android ? g.androidHint : g.phoneHint}</p>
+            <div className="mt-10 hidden flex-col items-center gap-3 rounded-3xl border border-line p-5 md:flex">
+              <img src={`/qr/app-store-${locale}.svg`} alt={t.chrome.qrAlt} width={136} height={136} className="size-[136px] rounded-xl" />
+              <p className="text-sm text-fg-2">{t.chrome.qrLabel}</p>
+            </div>
+            <p className="mt-8 text-sm text-fg-3 md:hidden">{g.phoneHint}</p>
+          </>
+        )}
 
         <Link href={prefix(locale) || '/'} className="mt-8 text-sm font-semibold text-fg-2 underline-offset-4 hover:text-fg hover:underline">
           {g.more} →

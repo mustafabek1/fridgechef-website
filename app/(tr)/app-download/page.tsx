@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AppDownloadPage from '@/components/AppDownloadPage';
+import AppDownloadPage, { type DownloadSearchParams } from '@/components/AppDownloadPage';
 import { dictionaries } from '@/content';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -10,6 +10,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function Page() {
-  return <AppDownloadPage locale="tr" t={t} />;
+export default async function Page({ searchParams }: { searchParams: Promise<DownloadSearchParams> }) {
+  return <AppDownloadPage locale="tr" t={t} searchParams={await searchParams} />;
 }
