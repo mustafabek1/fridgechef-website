@@ -101,6 +101,11 @@ export default async function AppDownloadPage({
             <a href={appStoreUrl} className="mt-9 inline-block p-1">
               <img src={`/badges/app-store-${locale}.svg`} alt={t.chrome.badgeAlt} width={width} height={48} className="h-14 w-auto" />
             </a>
+            {PLAY_STORE_URL && (
+              <a href={PLAY_STORE_URL} className="mt-4 inline-flex h-12 items-center gap-2 rounded-full border border-current px-5 font-semibold text-fg">
+                {t.chrome.playLabel}
+              </a>
+            )}
             <p className="mt-3 text-sm text-fg-3">{g.note}</p>
 
             <div className="mt-10 hidden flex-col items-center gap-3 rounded-3xl border border-line p-5 md:flex">

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { APP_STORE_URL, SUPPORT_EMAIL, prefix, type Locale } from '@/lib/site';
+import { APP_STORE_URL, PLAY_STORE_URL, SUPPORT_EMAIL, prefix, type Locale } from '@/lib/site';
 import type { Dict } from '@/content/tr';
 import { LogoMark } from './Logo';
 
@@ -24,6 +24,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict['chrome'
             <li><Link className={linkClass} href={`${p}/#how`}>{t.navHow}</Link></li>
             <li><Link className={linkClass} href={`${p}/#pricing`}>{t.navPricing}</Link></li>
             <li><a className={linkClass} href={APP_STORE_URL[locale]}>App Store</a></li>
+            {PLAY_STORE_URL && <li><a className={linkClass} href={PLAY_STORE_URL}>Google Play</a></li>}
           </ul>
         </div>
 

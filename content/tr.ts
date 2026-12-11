@@ -9,15 +9,15 @@ export const tr = {
   meta: {
     homeTitle: 'FridgeChef: Buzdolabındakilerle tarif, kalori takibi ve diyet planı',
     homeDescription:
-      'Buzdolabının fotoğrafını çek ya da elindekileri söyle; tarif önerisi al, eksikleri listene ekle, pişirdiğini kalori günlüğüne yaz. iPhone ve iPad için.',
+      'Buzdolabının fotoğrafını çek ya da elindekileri söyle; tarif önerisi al, eksikleri listene ekle, pişirdiğini kalori günlüğüne yaz. iPhone, iPad ve Android için.',
     privacyTitle: 'Gizlilik Politikası | FridgeChef',
     privacyDescription: 'FridgeChef hangi verileri işler, kimlerle paylaşır ve haklarını nasıl kullanırsın.',
     supportTitle: 'Destek | FridgeChef',
     supportDescription: 'FridgeChef hakkında sık sorulan sorular ve iletişim bilgileri.',
     termsTitle: 'Kullanım Koşulları | FridgeChef',
     termsDescription: 'FridgeChef uygulamasının kullanım koşulları ve abonelik şartları.',
-    getTitle: "FridgeChef'i indir | iPhone ve iPad",
-    getDescription: 'FridgeChef App Store’da. Buzdolabındakilerle tarif, kalori takibi ve diyet planı.',
+    getTitle: "FridgeChef'i indir | iPhone, iPad ve Android",
+    getDescription: 'FridgeChef App Store’da ve Google Play’de. Buzdolabındakilerle tarif, kalori takibi ve diyet planı.',
     deleteTitle: 'Hesabını sil | FridgeChef',
     deleteDescription: 'FridgeChef hesabını ve hesabına bağlı verileri nasıl sildireceğin, nelerin silindiği ve ne kadar sürdüğü.',
   },
@@ -41,6 +41,7 @@ export const tr = {
     badgeAlt: "App Store'dan indirin",
     qrLabel: 'Telefonunun kamerasıyla okut',
     qrAlt: "FridgeChef'in App Store sayfasına giden QR kod",
+    playLabel: 'Google Play’den indir',
     footerLine: 'Elindekiyle başlar, pişirdiğin yemek gününe yazılır.',
     footerProduct: 'Uygulama',
     footerHelp: 'Yardım',
@@ -50,7 +51,7 @@ export const tr = {
       "Apple, Apple logosu, iPhone ve iPad, Apple Inc.'in ABD ve diğer ülkelerde kayıtlı ticari markalarıdır. App Store, Apple Inc.'in hizmet markasıdır.",
   },
   hero: {
-    kicker: 'iPhone ve iPad için',
+    kicker: 'iPhone, iPad ve Android için',
     titleStart: 'Markete gitmeden önce bir de',
     titleLit: 'buzdolabına',
     titleEnd: 'sor.',
@@ -272,7 +273,7 @@ export const tr = {
       { q: 'Kalori değerleri ne kadar doğru?', a: 'Tahminidir. Fotoğrafta yapay zekâ yemeği ve gramajı tahmin eder, değerler katalogdan gelir. Bu yüzden kaydetmeden önce gramajları kontrol etmeni isteriz. Tıbbi bir ihtiyaç için tek başına kullanma.' },
       { q: 'Diyet planı kimler için uygun değil?', a: '18 yaş altı, hamile veya emziren kişiler, yeme bozukluğu öyküsü olanlar ve vücut kitle indeksi düşük olanlar için kişisel kalori planı sunulmaz. Kronik bir hastalığın varsa ya da düzenli ilaç kullanıyorsan önce doktoruna veya diyetisyenine danış.' },
       { q: 'Aboneliği nasıl iptal ederim?', a: 'iPhone’unda Ayarlar’dan Apple hesabına, oradan Abonelikler’e gir. Uygulamadaki Planlar ekranında “Aboneliği yönet” de aynı yere götürür. Telefon değiştirdiysen “Satın alımları geri yükle”yi kullan.' },
-      { q: 'Android sürümü var mı?', a: 'Çok yakında. Şu an FridgeChef iPhone ve iPad’de, iOS 15.1 ve üzerinde çalışıyor; Android sürümü kısa süre içinde Google Play’de olacak.' },
+      { q: 'Android sürümü var mı?', a: 'Evet. FridgeChef Google Play’de; iPhone ve iPad’de de iOS 15.1 ve üzerinde çalışıyor.' },
       { q: 'Hesabımı nasıl silerim?', a: `Silme talebini kayıtlı e-posta adresinden ${SUPPORT_EMAIL} adresine gönder; hesabını ve ona bağlı verileri sileriz.` },
     ],
   },
@@ -281,7 +282,7 @@ export const tr = {
     href: APP_STORE_URL.tr,
   },
   get: {
-    kicker: 'iPhone ve iPad için',
+    kicker: 'iPhone, iPad ve Android için',
     title: 'Buzdolabındakilerle ne pişer, FridgeChef söylesin.',
     body: 'Fotoğrafını çek ya da elindekileri söyle; tarif önerisi al, eksikleri listene ekle, pişirdiğini kalori günlüğüne yaz.',
     points: ['Fotoğraf, sesli ya da yazılı giriş', 'Kalori ve makro takibi', 'Hedefine göre diyet planı'],
@@ -311,7 +312,7 @@ export const tr = {
       { q: 'Verilerim hakkında kime sorabilirim?', a: `${PRIVACY_EMAIL} adresine yazabilirsin. Ayrıntılar gizlilik politikasında.` },
     ],
     platformTitle: 'Desteklenen cihazlar',
-    platform: 'iPhone ve iPad, iOS 15.1 veya üzeri. Android sürümü çok yakında.',
+    platform: 'iPhone ve iPad (iOS 15.1 veya üzeri) ve Android (7.0 veya üzeri, Google Play).',
   },
 };
 

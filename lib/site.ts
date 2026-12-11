@@ -33,11 +33,8 @@ export function appStoreCampaignUrl(campaign: string): string {
   return `${APP_STORE_BASE}?${params}`;
 }
 
-/**
- * Google Play listing. The app is not on Play yet (com.mustafabek.fridgechef returns 404).
- * Once it is live, set this and /app-download sends Android phones straight to Play.
- */
-export const PLAY_STORE_URL: string | null = null;
+/** Google Play listing (live since 2026-12-11). /app-download sends Android phones straight here. */
+export const PLAY_STORE_URL: string | null = 'https://play.google.com/store/apps/details?id=com.mustafabek.fridgechef';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/fridgechefcom/';
 

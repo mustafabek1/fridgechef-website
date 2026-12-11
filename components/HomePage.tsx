@@ -1,5 +1,5 @@
 import type { Dict } from '@/content/tr';
-import { PRICES, type Locale } from '@/lib/site';
+import { PLAY_STORE_URL, PRICES, type Locale } from '@/lib/site';
 import { CalorieRing, CreditChip, MacroBar, UiChip, UiPanel } from './AppUi';
 import Faq from './Faq';
 import FridgeDemo from './FridgeDemo';
@@ -253,6 +253,7 @@ export default function HomePage({ locale, t }: { locale: Locale; t: Dict }) {
       <section className="bg-brand text-ink">
         <div className={`${wrap} flex flex-col items-start justify-between gap-10 py-20 md:py-28 lg:flex-row lg:items-end`}>
           <h2 className="max-w-4xl text-balance font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-[1]">{t.closing.title}</h2>
+          <div className="flex shrink-0 flex-wrap items-center gap-4">
           <a href={t.closing.href} className="inline-block shrink-0 p-1">
             <img
               src={`/badges/app-store-${locale}.svg`}
@@ -262,6 +263,12 @@ export default function HomePage({ locale, t }: { locale: Locale; t: Dict }) {
               className="h-12 w-auto"
             />
           </a>
+          {PLAY_STORE_URL && (
+            <a href={PLAY_STORE_URL} className="inline-flex h-12 items-center gap-2 rounded-full border border-current px-5 font-semibold shrink-0">
+              {t.chrome.playLabel}
+            </a>
+          )}
+          </div>
         </div>
       </section>
     </>

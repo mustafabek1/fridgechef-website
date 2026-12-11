@@ -27,7 +27,7 @@ export default function Hero({ locale, t }: { locale: Locale; t: Dict }) {
           </h1>
           <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-fg-2 md:mt-7 xl:text-xl">{t.hero.body}</p>
           <div className="mt-9">
-            <DownloadCta locale={locale} badgeAlt={t.chrome.badgeAlt} qrLabel={t.chrome.qrLabel} qrAlt={t.chrome.qrAlt} />
+            <DownloadCta locale={locale} badgeAlt={t.chrome.badgeAlt} qrLabel={t.chrome.qrLabel} qrAlt={t.chrome.qrAlt} playLabel={t.chrome.playLabel} />
           </div>
           <p className="mt-5 max-w-md text-sm text-fg-3">{t.hero.note}</p>
         </div>
